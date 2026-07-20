@@ -574,6 +574,10 @@ function Workflow() {
 }
 
 // ─── Contact ──────────────────────────────────────────────────────────────────
+/** Web3Forms access keys are public client-side keys by design. */
+const WEB3FORMS_ACCESS_KEY =
+  import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || '17a9c431-1408-4f3c-a1f8-9270220e4d72'
+
 function Contact() {
   const [form, setForm] = useState({ name: '', email: '', message: '', botcheck: '' })
   const [sent, setSent] = useState(false)
@@ -585,7 +589,7 @@ function Contact() {
     setError('')
     setSent(false)
 
-    const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY
+    const accessKey = WEB3FORMS_ACCESS_KEY
     if (!accessKey || accessKey === 'YOUR_ACCESS_KEY_HERE') {
       setError('Contact form is not configured yet. Please email me directly.')
       return
