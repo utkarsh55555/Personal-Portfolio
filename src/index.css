@@ -1,0 +1,137 @@
+@import 'tailwindcss';
+
+/* ─── Scrollbar ─── */
+* { scrollbar-width: thin; scrollbar-color: #1e3a5f transparent; }
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #1e3a5f; border-radius: 2px; }
+
+/* ─── Keyframes ─── */
+@keyframes gradient-shift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+@keyframes float-gentle {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-10px); }
+}
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulse-ring {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(14, 165, 233, 0.25); }
+  50%       { box-shadow: 0 0 0 8px rgba(14, 165, 233, 0); }
+}
+@keyframes draw-line {
+  from { width: 0; }
+  to   { width: 100%; }
+}
+
+/* ─── Scroll reveal ─── */
+.reveal       { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-left  { opacity: 0; transform: translateX(-36px); transition: opacity 0.65s ease, transform 0.65s ease; }
+.reveal-left.visible  { opacity: 1; transform: translateX(0); }
+.reveal-right { opacity: 0; transform: translateX(36px);  transition: opacity 0.65s ease, transform 0.65s ease; }
+.reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+/* ─── Gradient text ─── */
+.gradient-text {
+  background: linear-gradient(120deg, #38bdf8 0%, #818cf8 55%, #22d3ee 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.gradient-text-hero {
+  background: linear-gradient(120deg, #e0f2fe 0%, #7dd3fc 35%, #38bdf8 65%, #818cf8 100%);
+  background-size: 200% 200%;
+  animation: gradient-shift 5s ease infinite;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Buttons ─── */
+.btn-primary {
+  background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 50%, #06b6d4 100%);
+  background-size: 200%;
+  transition: background-position 0.4s ease, transform 0.2s ease, box-shadow 0.3s ease;
+}
+.btn-primary:hover {
+  background-position: right center;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(14, 165, 233, 0.38);
+}
+.btn-outline {
+  border: 1.5px solid rgba(56, 189, 248, 0.4);
+  color: #7dd3fc;
+  transition: border-color 0.25s ease, color 0.25s ease, background 0.25s ease, transform 0.2s ease;
+}
+.btn-outline:hover {
+  border-color: rgba(56, 189, 248, 0.75);
+  background: rgba(56, 189, 248, 0.06);
+  color: #e0f2fe;
+  transform: translateY(-2px);
+}
+
+/* ─── Nav underline ─── */
+.nav-link { position: relative; }
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px; left: 0;
+  width: 0; height: 1px;
+  background: #38bdf8;
+  transition: width 0.28s ease;
+}
+.nav-link:hover::after { width: 100%; }
+
+/* ─── Service / skill card hover ─── */
+.service-card {
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.service-card:hover {
+  transform: translateY(-4px);
+}
+
+/* ─── Project card ─── */
+.project-card {
+  transition: transform 0.35s ease, border-color 0.3s ease, box-shadow 0.35s ease;
+}
+.project-card:hover {
+  transform: translateY(-6px);
+}
+
+/* ─── Social icon hover glow ─── */
+.social-icon {
+  transition: transform 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
+}
+.social-icon:hover {
+  transform: translateY(-3px);
+}
+
+/* ─── Section divider shimmer ─── */
+.shimmer-line {
+  background: linear-gradient(90deg, transparent, rgba(14,165,233,0.45), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 2.4s linear infinite;
+}
+
+/* ─── Floating accent blob ─── */
+.float-blob { animation: float-gentle 5s ease-in-out infinite; }
+
+/* ─── Avatar ring ─── */
+.avatar-ring { animation: pulse-ring 3s ease-in-out infinite; }
+
+/* ─── Workflow connector ─── */
+.connector-animate { animation: draw-line 1s ease forwards; }
+
+@media (max-width: 768px) {
+  .hero-headline { font-size: clamp(1.9rem, 7.5vw, 3.5rem) !important; }
+}
