@@ -1,4 +1,6 @@
 import { useState, useEffect, useRef, type ReactNode } from 'react'
+import profileImg from './imports/Profile-img_utkarsh_-_Copy.jpeg'
+import obsidianImg from './imports/obsidian-landing.png'
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 type Dir = 'up' | 'left' | 'right'
@@ -163,7 +165,7 @@ function Hero({ scrollY }: { scrollY: number }) {
               {/* Photo frame */}
               <div className="relative w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden border-2 border-sky-800/50 shadow-2xl shadow-sky-950/60">
                 <img
-                  src="/src/imports/Profile-img_utkarsh_-_Copy.jpeg"
+                  src={profileImg}
                   alt="Utkarsh Suthar — Full Stack Developer"
                   className="w-full h-full object-cover"
                   style={{ filter: 'brightness(0.88) saturate(0.8)' }}
@@ -393,7 +395,7 @@ const projects = [
     title: 'Obsidian Project',
     type: 'Full-stack App',
     color: '#818cf8',
-    image: '/src/imports/obsidian-landing.png',
+    image: obsidianImg,
     desc: 'A knowledge-management and note-linking platform built for teams. Features real-time collaborative editing, graph-based note relationships, and a powerful search engine across structured and unstructured content.',
     tech: ['Next.js', 'Node.js', 'PostgreSQL', 'Socket.io', 'Docker'],
     github: 'https://ai-learning-assistant-7hvhv8hmq-utkarshs-projects-76bcb0ba.vercel.app/',
